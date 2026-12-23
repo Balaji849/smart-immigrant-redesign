@@ -86,7 +86,7 @@ const NAV_LINKS = [
   { label: "H-1B", href: "#h1b" },
 ];
 
-function SmartImmigrantLogo({ compact }: { compact: boolean }) {
+function SmartImmigrantLogo({ compact, floating }: { compact: boolean; floating: boolean }) {
   return (
     <Link
       href="/"
@@ -99,10 +99,12 @@ function SmartImmigrantLogo({ compact }: { compact: boolean }) {
         width={600}
         height={185}
         priority
-        className={`w-auto object-contain transition-[height] duration-[380ms] ease-[cubic-bezier(0.34,1.2,0.5,1)] motion-reduce:transition-none ${
+        className={`w-auto object-contain transition-[height] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           compact
             ? "h-[26px] sm:h-[28px]"
-            : "h-[31px] sm:h-[34px] xl:h-[36px]"
+            : floating
+              ? "h-[30px] sm:h-[31px]"
+              : "h-[31px] sm:h-[34px] xl:h-[36px]"
         }`}
       />
     </Link>
@@ -129,9 +131,16 @@ export default function Navbar({ onOpenModal, activePath = "/" }: NavbarProps) {
   );
 
   const { floating, compact, progress, activeHref } = useMorphingScroll(trackedLinks);
+  const [linksClipped, setLinksClipped] = useState(false);
 
   useEffect(() => {
-    if (compact) setOpenDropdown(null);
+    if (compact) {
+      setOpenDropdown(null);
+      setLinksClipped(true);
+      return;
+    }
+    const timer = window.setTimeout(() => setLinksClipped(false), 440);
+    return () => window.clearTimeout(timer);
   }, [compact]);
 
   useEffect(() => {
@@ -198,7 +207,7 @@ export default function Navbar({ onOpenModal, activePath = "/" }: NavbarProps) {
       <header
         className={[
           "pointer-events-none fixed inset-x-0 z-[100] flex justify-center px-3 sm:px-6 lg:px-8",
-          "transition-[top] duration-[420ms] ease-[cubic-bezier(0.34,1.2,0.5,1)] motion-reduce:transition-none",
+          "transition-[top] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
           floating
             ? "top-3"
             : "top-[calc(42px+16px)] sm:top-[calc(clamp(40px,5.2vh,48px)+clamp(14px,2.8vh,26px))]",
@@ -208,11 +217,11 @@ export default function Navbar({ onOpenModal, activePath = "/" }: NavbarProps) {
           ref={navRef}
           className={[
             "pointer-events-auto relative w-full",
-            "transition-[max-width] duration-[500ms] ease-[cubic-bezier(0.34,1.32,0.5,1)] motion-reduce:transition-none",
+            "transition-[max-width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
             compact
               ? "max-w-[500px] sm:max-w-[560px]"
               : floating
-                ? "max-w-[1140px]"
+                ? "max-w-[1200px]"
                 : "max-w-[1230px]",
           ].join(" ")}
         >
@@ -220,26 +229,28 @@ export default function Navbar({ onOpenModal, activePath = "/" }: NavbarProps) {
             aria-label="Primary navigation"
             className={[
               "flex w-full items-center justify-between rounded-full border",
-              "transition-[height,padding,background-color,border-color,box-shadow,gap] duration-[380ms] ease-[cubic-bezier(0.34,1.2,0.5,1)] motion-reduce:transition-none",
+              "transition-[height,padding,background-color,border-color,box-shadow,gap] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
               compact
                 ? "h-[52px] gap-3 border-black/10 bg-white/80 pl-4 pr-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_14px_40px_-20px_rgba(12,12,24,0.45)] backdrop-blur-xl backdrop-saturate-[170%]"
                 : floating
-                  ? "h-[58px] gap-4 border-black/10 bg-white/78 pl-5 pr-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_14px_40px_-20px_rgba(12,12,24,0.42)] backdrop-blur-xl backdrop-saturate-[170%]"
+                  ? "h-[58px] gap-3 border-black/10 bg-white/82 pl-5 pr-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_14px_40px_-20px_rgba(12,12,24,0.42)] backdrop-blur-xl backdrop-saturate-[170%]"
                   : "nav-pill-shadow h-[60px] border-transparent bg-white/[0.97] pl-4 pr-3 backdrop-blur-md sm:h-[clamp(60px,8vh,70px)] sm:pl-5 sm:pr-3.5 xl:h-[clamp(60px,8.2vh,72px)] xl:pl-5 xl:pr-3.5",
             ].join(" ")}
           >
             {/* Left: Brand logo */}
-            <SmartImmigrantLogo compact={compact} />
+            <SmartImmigrantLogo compact={compact} floating={floating} />
 
             {/* Center: Desktop links (collapse smoothly when scrolling down, restore on scroll up) */}
             <ul
               aria-hidden={compact || undefined}
               className={[
-                "hidden items-center xl:flex",
-                "transition-[max-width,opacity,transform,gap] duration-[420ms] ease-[cubic-bezier(0.34,1.2,0.5,1)] motion-reduce:transition-none",
+                "hidden min-w-0 items-center xl:flex",
+                "transition-[max-width,opacity,transform,gap] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                 compact
                   ? "pointer-events-none max-w-0 -translate-y-2 gap-0 overflow-hidden opacity-0"
-                  : "max-w-[780px] translate-y-0 gap-2.5 opacity-100 2xl:gap-3.5",
+                  : floating
+                    ? `max-w-[780px] translate-y-0 gap-2 opacity-100 ${linksClipped ? "overflow-hidden" : ""}`
+                    : `max-w-[780px] translate-y-0 gap-2.5 opacity-100 ${linksClipped ? "overflow-hidden" : ""}`,
               ].join(" ")}
             >
               {/* Services dropdown */}
@@ -398,7 +409,7 @@ export default function Navbar({ onOpenModal, activePath = "/" }: NavbarProps) {
                 onClick={() => onOpenModal("signin")}
                 className={[
                   "inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#f4f4f6] font-medium tracking-[-0.01em] text-[#141416] hover:-translate-y-px hover:bg-[#e9eaee] active:translate-y-0 active:scale-[0.97]",
-                  "transition-[height,padding,font-size,background-color,transform] duration-[380ms] ease-[cubic-bezier(0.34,1.2,0.5,1)] motion-reduce:transition-none",
+                  "transition-[height,padding,font-size,background-color,transform] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                   compact
                     ? "h-[36px] px-4 text-[12.5px]"
                     : floating
@@ -413,7 +424,7 @@ export default function Navbar({ onOpenModal, activePath = "/" }: NavbarProps) {
                 onClick={() => onOpenModal("consult")}
                 className={[
                   "group inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#d61657] to-[#e41b60] font-medium tracking-[-0.01em] text-white shadow-[0_6px_18px_-6px_rgba(216,22,87,0.45)] hover:-translate-y-px hover:brightness-95 active:translate-y-0 active:scale-[0.97]",
-                  "transition-[height,padding,font-size,filter,transform] duration-[380ms] ease-[cubic-bezier(0.34,1.2,0.5,1)] motion-reduce:transition-none",
+                  "transition-[height,padding,font-size,filter,transform] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                   compact
                     ? "h-[36px] px-4 text-[12.5px]"
                     : floating

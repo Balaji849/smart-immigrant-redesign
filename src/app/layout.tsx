@@ -5,6 +5,16 @@ export const metadata: Metadata = {
   title: "Smart Immigrant — Extraordinary Ability Immigration Strategy",
   description:
     "We help extraordinary talent build stronger immigration profiles, unlock global mobility, permanent residency opportunities, and long-term EB-1A visa pathways worldwide.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico?v=2", sizes: "16x16 32x32" },
+      { url: "/favicon-16x16.png?v=2", type: "image/png", sizes: "16x16" },
+      { url: "/favicon-32x32.png?v=2", type: "image/png", sizes: "32x32" },
+      { url: "/icon.png?v=2", type: "image/png", sizes: "256x256" },
+    ],
+    shortcut: "/favicon.ico?v=2",
+    apple: [{ url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     title: "Smart Immigrant — Extraordinary Ability Immigration Strategy",
     description:
