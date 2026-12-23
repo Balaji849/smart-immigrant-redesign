@@ -17,44 +17,6 @@ import {
   type VideoStory,
 } from "@/data/testimonials";
 
-function AudioWaveformMini() {
-  const leftBars = [12, 24, 40, 20, 48, 30, 16];
-  const rightBars = [16, 30, 48, 20, 40, 24, 12];
-
-  return (
-    <div className="story-card-media relative flex h-full w-full items-center justify-center bg-gradient-to-br from-[#f2f1f5] via-[#ecebf1] to-[#e4e3ec]">
-      <div className="flex items-center justify-center gap-[5px]" aria-hidden="true">
-        <div className="flex items-center gap-[3.5px]">
-          {leftBars.map((h, i) => (
-            <span
-              key={`tl-${i}`}
-              className="w-[3px] rounded-full bg-[#18181b]"
-              style={{ height: `${h}px` }}
-            />
-          ))}
-        </div>
-        <div className="mx-1.5 flex h-[96px] w-[96px] shrink-0 flex-col items-center justify-between rounded-full bg-[#141416] py-[11px] text-center">
-          <span className="text-[9px] font-bold leading-none tracking-[0.14em] text-white/90">
-            SGC
-          </span>
-          <span className="text-[8.5px] font-bold leading-none tracking-[0.1em] text-white/90">
-            MEMBER
-          </span>
-        </div>
-        <div className="flex items-center gap-[3.5px]">
-          {rightBars.map((h, i) => (
-            <span
-              key={`tr-${i}`}
-              className="w-[3px] rounded-full bg-[#18181b]"
-              style={{ height: `${h}px` }}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function TestimonialStoryCard({
   story,
   onSelect,
@@ -77,45 +39,33 @@ function TestimonialStoryCard({
         className="block w-full cursor-pointer text-left focus-visible:outline-offset-4"
       >
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#f1f1f4]">
-          {story.kind === "video" && story.image ? (
-            <>
-              <Image
-                src={story.image}
-                alt={duplicate ? "" : (story.alt ?? story.fullName)}
-                width={640}
-                height={400}
-                loading="eager"
-                className="story-card-media h-full w-full object-cover object-top"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 via-black/10 to-transparent"
-              />
-            </>
-          ) : (
-            <AudioWaveformMini />
-          )}
+          <Image
+            src={story.image}
+            alt={duplicate ? "" : story.alt}
+            width={640}
+            height={400}
+            loading="eager"
+            className="story-card-media h-full w-full object-cover object-top"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 via-black/10 to-transparent"
+          />
 
           <span className="absolute left-3 top-3 inline-flex items-center rounded-full bg-[#111113]/85 px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.03em] text-white">
-            {story.badge}
+            {story.kind === "audio" ? `${story.badge} · Audio` : story.badge}
           </span>
 
           <span
             aria-hidden="true"
-            className={`story-card-play absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-[0_8px_22px_rgba(0,0,0,0.22)] ${
-              story.kind === "audio" ? "h-[38px] w-[38px]" : "h-[46px] w-[46px]"
-            }`}
+            className="story-card-play absolute left-1/2 top-1/2 flex h-[46px] w-[46px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-[0_8px_22px_rgba(0,0,0,0.22)]"
           >
             <Play className="ml-0.5 h-3.5 w-3.5 fill-[#111113] text-[#111113]" strokeWidth={1.8} />
           </span>
 
           <span
             aria-hidden="true"
-            className={`pointer-events-none absolute bottom-2.5 right-3.5 font-sans text-[32px] font-bold leading-none tracking-[-0.04em] text-white ${
-              story.kind === "audio"
-                ? "[text-shadow:0_1px_10px_rgba(18,18,22,0.28)]"
-                : "[text-shadow:0_2px_10px_rgba(0,0,0,0.42)]"
-            }`}
+            className="pointer-events-none absolute bottom-2.5 right-3.5 font-sans text-[32px] font-bold leading-none tracking-[-0.04em] text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.42)]"
           >
             {story.number}
           </span>
@@ -597,17 +547,13 @@ export default function TestimonialsPageClient() {
             </button>
 
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f1f1f4]">
-              {selectedStory.kind === "video" && selectedStory.image ? (
-                <Image
-                  src={selectedStory.image}
-                  alt={selectedStory.alt ?? selectedStory.fullName}
-                  width={640}
-                  height={400}
-                  className="h-full w-full object-cover object-top"
-                />
-              ) : (
-                <AudioWaveformMini />
-              )}
+              <Image
+                src={selectedStory.image}
+                alt={selectedStory.alt}
+                width={640}
+                height={400}
+                className="h-full w-full object-cover object-top"
+              />
               <span className="absolute left-4 top-4 inline-flex items-center rounded-full bg-[#111113]/85 px-3 py-1 text-[11px] font-semibold text-white">
                 {selectedStory.badge} · {selectedStory.duration}
               </span>

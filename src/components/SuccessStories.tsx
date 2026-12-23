@@ -12,8 +12,8 @@ interface StoryItem {
   name: string;
   role: string;
   kind: "video" | "audio";
-  image?: string;
-  alt?: string;
+  image: string;
+  alt: string;
   summary: string;
   duration: string;
 }
@@ -78,6 +78,8 @@ const STORIES: StoryItem[] = [
     name: "Srinivas",
     role: "Smart Immigrant client",
     kind: "audio",
+    image: "/images/stories/story-01-srinivas.jpg",
+    alt: "Portrait of Smart Immigrant client Srinivas",
     summary:
       "Audio reflection from an SGC Member detailing how weekly advisor reviews kept his evidence sharp.",
     duration: "4:12",
@@ -89,51 +91,13 @@ const STORIES: StoryItem[] = [
     name: "Mr.",
     role: "Smart Immigrant client",
     kind: "audio",
+    image: "/images/stories/story-02-singh.jpg",
+    alt: "Portrait of Smart Immigrant client Mr. Singh",
     summary:
       "Unedited SGC Member audio note covering final merits preparation and navigating RFE-free documentation.",
     duration: "3:40",
   },
 ];
-
-function AudioCardArtwork() {
-  const leftBars = [14, 28, 46, 22, 54, 34, 18];
-  const rightBars = [18, 34, 54, 22, 46, 28, 14];
-
-  return (
-    <div className="story-card-media relative flex h-full w-full items-center justify-center bg-gradient-to-br from-[#f2f1f5] via-[#ecebf1] to-[#e4e3ec]">
-      <div className="flex items-center justify-center gap-[5px]" aria-hidden="true">
-        <div className="flex items-center gap-[4px]">
-          {leftBars.map((h, i) => (
-            <span
-              key={`l-${i}`}
-              className="w-[3px] rounded-full bg-[#18181b]"
-              style={{ height: `${h}px` }}
-            />
-          ))}
-        </div>
-
-        <div className="mx-1.5 flex h-[108px] w-[108px] shrink-0 flex-col items-center justify-between rounded-full bg-[#141416] py-[13px] text-center">
-          <span className="text-[9.5px] font-bold leading-none tracking-[0.14em] text-white/90">
-            SGC
-          </span>
-          <span className="text-[9px] font-bold leading-none tracking-[0.1em] text-white/90">
-            MEMBER
-          </span>
-        </div>
-
-        <div className="flex items-center gap-[4px]">
-          {rightBars.map((h, i) => (
-            <span
-              key={`r-${i}`}
-              className="w-[3px] rounded-full bg-[#18181b]"
-              style={{ height: `${h}px` }}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function StoryCard({
   story,
@@ -158,36 +122,28 @@ function StoryCard({
       >
         {/* Thumbnail */}
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#f1f1f4]">
-          {story.kind === "video" && story.image ? (
-            <>
-              <Image
-                src={story.image}
-                alt={duplicate ? "" : (story.alt ?? `${story.name} video recording`)}
-                width={640}
-                height={400}
-                loading="eager"
-                className="story-card-media h-full w-full object-cover object-top"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 via-black/10 to-transparent"
-              />
-            </>
-          ) : (
-            <AudioCardArtwork />
-          )}
+          <Image
+            src={story.image}
+            alt={duplicate ? "" : story.alt}
+            width={640}
+            height={400}
+            loading="eager"
+            className="story-card-media h-full w-full object-cover object-top"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 via-black/10 to-transparent"
+          />
 
           {/* Top-left badge */}
           <span className="absolute left-3 top-3 inline-flex items-center rounded-full bg-[#111113]/85 px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.03em] text-white backdrop-blur-[2px]">
-            {story.badge}
+            {story.kind === "audio" ? `${story.badge} · Audio` : story.badge}
           </span>
 
           {/* Center play button */}
           <span
             aria-hidden="true"
-            className={`story-card-play absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-[0_8px_22px_rgba(0,0,0,0.22)] ${
-              story.kind === "audio" ? "h-[40px] w-[40px]" : "h-[46px] w-[46px]"
-            }`}
+            className="story-card-play absolute left-1/2 top-1/2 flex h-[46px] w-[46px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-[0_8px_22px_rgba(0,0,0,0.22)]"
           >
             <Play
               className="ml-0.5 h-3.5 w-3.5 fill-[#111113] text-[#111113]"
@@ -198,11 +154,7 @@ function StoryCard({
           {/* Bottom-right oversized numeral in main Satoshi font */}
           <span
             aria-hidden="true"
-            className={`pointer-events-none absolute bottom-2.5 right-3.5 font-sans text-[32px] font-bold leading-none tracking-[-0.04em] text-white sm:text-[36px] ${
-              story.kind === "audio"
-                ? "[text-shadow:0_1px_10px_rgba(18,18,22,0.28)]"
-                : "[text-shadow:0_2px_10px_rgba(0,0,0,0.42)]"
-            }`}
+            className="pointer-events-none absolute bottom-2.5 right-3.5 font-sans text-[32px] font-bold leading-none tracking-[-0.04em] text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.42)] sm:text-[36px]"
           >
             {story.number}
           </span>
@@ -352,17 +304,13 @@ export default function SuccessStories() {
             </button>
 
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f1f1f4]">
-              {selectedStory.kind === "video" && selectedStory.image ? (
-                <Image
-                  src={selectedStory.image}
-                  alt={selectedStory.alt ?? `${selectedStory.name} video recording`}
-                  width={640}
-                  height={400}
-                  className="h-full w-full object-cover object-top"
-                />
-              ) : (
-                <AudioCardArtwork />
-              )}
+              <Image
+                src={selectedStory.image}
+                alt={selectedStory.alt}
+                width={640}
+                height={400}
+                className="h-full w-full object-cover object-top"
+              />
               <span className="absolute left-4 top-4 inline-flex items-center rounded-full bg-[#111113]/85 px-3 py-1 text-[11px] font-semibold tracking-[0.03em] text-white">
                 {selectedStory.badge} · {selectedStory.duration}
               </span>

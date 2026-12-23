@@ -13,8 +13,8 @@ export interface VideoStory {
   fullName: string;
   role: string;
   kind: "video" | "audio";
-  image?: string;
-  alt?: string;
+  image: string;
+  alt: string;
   summary: string;
   duration: string;
 }
@@ -144,6 +144,8 @@ export const FEATURED_STORIES: VideoStory[] = [
     fullName: "Srinivas",
     role: "Smart Immigrant client",
     kind: "audio",
+    image: "/images/stories/story-01-srinivas.jpg",
+    alt: "Portrait of Smart Immigrant client Srinivas",
     summary:
       "Audio reflection from an SGC Member detailing how weekly advisor reviews kept his evidence sharp.",
     duration: "4:12",
@@ -156,6 +158,8 @@ export const FEATURED_STORIES: VideoStory[] = [
     fullName: "Mr. Singh",
     role: "Smart Immigrant client",
     kind: "audio",
+    image: "/images/stories/story-02-singh.jpg",
+    alt: "Portrait of Smart Immigrant client Mr. Singh",
     summary:
       "Unedited SGC Member audio note covering final merits preparation and navigating RFE-free documentation.",
     duration: "3:40",
