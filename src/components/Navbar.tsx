@@ -116,6 +116,8 @@ export default function Navbar({ onOpenModal, activePath = "/" }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<"services" | "resources" | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
+  const spacerRef = useRef<HTMLDivElement>(null);
+  const [restingTop, setRestingTop] = useState<number | null>(null);
 
   const trackedLinks = useMemo(
     () => [
@@ -132,6 +134,24 @@ export default function Navbar({ onOpenModal, activePath = "/" }: NavbarProps) {
 
   const { floating, compact, progress, activeHref } = useMorphingScroll(trackedLinks);
   const [linksClipped, setLinksClipped] = useState(false);
+
+  useEffect(() => {
+    const spacer = spacerRef.current;
+    if (!spacer) return;
+    const measure = () => {
+      const top = Math.round(spacer.getBoundingClientRect().top + window.scrollY);
+      setRestingTop(top);
+    };
+    measure();
+    window.addEventListener("resize", measure, { passive: true });
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    const bar = document.querySelector('[aria-label="Community announcement"]');
+    if (ro && bar) ro.observe(bar);
+    return () => {
+      window.removeEventListener("resize", measure);
+      ro?.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     if (compact) {
@@ -199,14 +219,16 @@ export default function Navbar({ onOpenModal, activePath = "/" }: NavbarProps) {
 
       {/* Layout spacer matching the resting navbar height so hero framing never shifts */}
       <div
+        ref={spacerRef}
         aria-hidden="true"
         className="h-[60px] w-full shrink-0 sm:h-[clamp(60px,8vh,70px)] xl:h-[clamp(60px,8.2vh,72px)]"
       />
 
       {/* Morphing fixed floating navigation bar (pure Tailwind CSS) */}
       <header
+        style={!floating && restingTop !== null ? { top: `${restingTop}px` } : undefined}
         className={[
-          "pointer-events-none fixed inset-x-0 z-[100] flex justify-center px-3 sm:px-6 lg:px-8",
+          "pointer-events-none fixed inset-x-0 z-[100] flex justify-center px-2.5 min-[320px]:px-3 sm:px-6 lg:px-8",
           "transition-[top] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
           floating
             ? "top-3"

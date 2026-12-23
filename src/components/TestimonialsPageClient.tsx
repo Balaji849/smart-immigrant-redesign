@@ -126,7 +126,7 @@ export default function TestimonialsPageClient() {
             />
           </div>
 
-          <div className="relative z-30 shrink-0 pt-4 sm:pt-[clamp(14px,2.8vh,26px)]">
+          <div className="shrink-0 pt-4 sm:pt-[clamp(14px,2.8vh,26px)]">
             <Navbar onOpenModal={setModal} activePath="/testimonials" />
           </div>
 
@@ -139,7 +139,7 @@ export default function TestimonialsPageClient() {
                 </span>
               </div>
 
-              <h1 className="hero-enter hero-enter-delay-1 font-sans text-[clamp(2.35rem,min(4.6vw,8vh),3.95rem)] font-bold leading-[1.06] tracking-[-0.032em] text-white">
+              <h1 className="hero-enter hero-enter-delay-1 font-sans text-[clamp(1.6rem,min(4.6vw,8vh),3.95rem)] font-bold leading-[1.06] tracking-[-0.032em] text-white min-[360px]:text-[clamp(2.35rem,min(4.6vw,8vh),3.95rem)]">
                 <span className="block">Built Around</span>
                 <span className="block font-black italic text-[#ff4f8b]">
                   Real Professional
@@ -155,11 +155,11 @@ export default function TestimonialsPageClient() {
               <div className="hero-enter hero-enter-delay-3 mt-7 flex flex-wrap items-center gap-3.5 sm:mt-8">
                 <a
                   href="#case-studies"
-                  className="hero-btn-primary group inline-flex h-[50px] items-center justify-center gap-2 rounded-full px-7 text-[15px] font-medium text-white"
+                  className="hero-btn-primary group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-center text-[14.5px] font-medium leading-tight text-white sm:px-7 sm:py-0 sm:text-[15px]"
                 >
                   <span>Read case breakdowns</span>
                   <ArrowRight
-                    className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                    className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
                     strokeWidth={2.2}
                     aria-hidden="true"
                   />
@@ -167,7 +167,7 @@ export default function TestimonialsPageClient() {
                 <button
                   type="button"
                   onClick={() => setModal("consult")}
-                  className="inline-flex h-[50px] cursor-pointer items-center justify-center rounded-full border-[1.5px] border-white/80 bg-black/20 px-7 text-[15px] font-semibold text-white backdrop-blur-[2px] transition-colors duration-150 hover:bg-white/20"
+                  className="inline-flex min-h-[50px] cursor-pointer items-center justify-center rounded-full border-[1.5px] border-white/80 bg-black/20 px-5 py-2.5 text-center text-[14.5px] font-semibold leading-tight text-white backdrop-blur-[2px] transition-colors duration-150 hover:bg-white/20 sm:px-7 sm:py-0 sm:text-[15px]"
                 >
                   Book a free consultation
                 </button>
@@ -491,7 +491,7 @@ export default function TestimonialsPageClient() {
         {/* Section 6: Final CTA Band */}
         <section
           aria-labelledby="final-cta-heading"
-          className="announcement-gradient w-full py-16 sm:py-20 lg:py-24"
+          className="w-full bg-[#cf1657] py-16 sm:py-20 lg:py-24"
         >
           <div className="mx-auto w-full max-w-[820px] px-5 text-center sm:px-8">
             <h2
@@ -530,7 +530,7 @@ export default function TestimonialsPageClient() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="ts-story-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[3px]"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/60 p-4 backdrop-blur-[3px]"
           onClick={() => setSelectedStory(null)}
         >
           <div
@@ -594,7 +594,7 @@ export default function TestimonialsPageClient() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="case-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[3px]"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/60 p-4 backdrop-blur-[3px]"
           onClick={() => setSelectedCase(null)}
         >
           <div

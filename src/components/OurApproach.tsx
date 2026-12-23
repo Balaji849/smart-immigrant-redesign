@@ -92,9 +92,9 @@ function CircleNode({
       {/* Elevated Magic UI circular icon node */}
       <div
         ref={nodeRef}
-        className="flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full border border-neutral-200/90 bg-white text-[#e31860] shadow-[0_0_20px_-12px_rgba(0,0,0,0.45)] transition-transform duration-150 hover:scale-105 sm:h-[60px] sm:w-[60px]"
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-neutral-200/90 bg-white text-[#e31860] shadow-[0_0_20px_-12px_rgba(0,0,0,0.45)] transition-transform duration-150 hover:scale-105 min-[360px]:h-[54px] min-[360px]:w-[54px] sm:h-[60px] sm:w-[60px]"
       >
-        <Icon className="h-[22px] w-[22px] sm:h-6 sm:w-6" strokeWidth={2.1} aria-hidden />
+        <Icon className="h-4 w-4 min-[360px]:h-[22px] min-[360px]:w-[22px] sm:h-6 sm:w-6" strokeWidth={2.1} aria-hidden />
       </div>
     </div>
   );
@@ -115,9 +115,9 @@ export default function OurApproach() {
     <section
       id="our-approach"
       aria-labelledby="approach-heading"
-      className="relative flex w-full flex-col justify-center bg-white py-12 text-[#0c0c0d] sm:py-14 lg:min-h-[100svh] lg:py-12"
+      className="relative flex w-full flex-col justify-center overflow-x-clip bg-white py-12 text-[#0c0c0d] sm:py-14 lg:min-h-[100svh] lg:py-12"
     >
-      <div className="mx-auto w-full max-w-[1230px] px-5 sm:px-8 lg:px-6">
+      <div className="mx-auto w-full max-w-[1230px] px-3 min-[360px]:px-5 sm:px-8 lg:px-6">
         {/* Centered section header matching SUCCESS STORIES & WHO WE HELP */}
         <header className="mx-auto max-w-[980px] text-center">
           <div className="flex items-center justify-center gap-3">
@@ -148,11 +148,11 @@ export default function OurApproach() {
         {/* Magic UI Animated Beam Diagram: 3 left nodes · Center Hub · 3 right nodes */}
         <div
           ref={containerRef}
-          className="relative mx-auto mt-8 flex w-full max-w-[1060px] items-center justify-between overflow-hidden rounded-3xl border border-[#ececf0] bg-[#fcfcfd] px-5 py-8 shadow-[0_14px_40px_-24px_rgba(20,10,20,0.12)] sm:mt-10 sm:px-10 sm:py-10 lg:px-14 lg:py-11"
+          className="relative mx-auto mt-8 flex w-full max-w-[1060px] items-center justify-between overflow-hidden rounded-3xl border border-[#ececf0] bg-[#fcfcfd] px-2.5 py-6 shadow-[0_14px_40px_-24px_rgba(20,10,20,0.12)] min-[360px]:px-5 min-[360px]:py-8 sm:mt-10 sm:px-10 sm:py-10 lg:px-14 lg:py-11"
         >
-          <div className="relative z-10 flex w-full items-center justify-between gap-6 sm:gap-10">
+          <div className="relative z-10 flex w-full items-center justify-between gap-2 min-[360px]:gap-6 sm:gap-10">
             {/* Left column: 3 circular nodes */}
-            <div className="flex flex-col justify-between gap-7 sm:gap-9 lg:gap-10">
+            <div className="flex flex-col justify-between gap-6 min-[360px]:gap-7 sm:gap-9 lg:gap-10">
               <CircleNode step={LEFT_STEPS[0]} nodeRef={left1Ref} align="left" />
               <CircleNode step={LEFT_STEPS[1]} nodeRef={left2Ref} align="left" />
               <CircleNode step={LEFT_STEPS[2]} nodeRef={left3Ref} align="left" />
@@ -161,7 +161,7 @@ export default function OurApproach() {
             {/* Center Hub: edge-to-edge circular Smart Immigrant flamingo emblem (no white margin or ring) */}
             <div
               ref={hubRef}
-              className="relative z-10 flex h-[78px] w-[78px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-[0_10px_28px_-8px_rgba(227,24,96,0.35)] sm:h-[88px] sm:w-[88px]"
+              className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-[0_10px_28px_-8px_rgba(227,24,96,0.35)] min-[360px]:h-[78px] min-[360px]:w-[78px] sm:h-[88px] sm:w-[88px]"
               aria-label="Smart Immigrant hub"
             >
               <Image
@@ -272,7 +272,7 @@ export default function OurApproach() {
         </div>
 
         {/* Mobile compact legend (since labels hide beside circles under sm) */}
-        <ul className="mt-6 grid grid-cols-2 gap-3 sm:hidden">
+        <ul className="mt-6 grid grid-cols-1 gap-2.5 min-[340px]:grid-cols-2 min-[360px]:gap-3 sm:hidden">
           {[...LEFT_STEPS, ...RIGHT_STEPS].map((step) => {
             const Icon = step.icon;
             return (

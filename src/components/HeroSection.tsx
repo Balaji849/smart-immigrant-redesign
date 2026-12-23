@@ -47,14 +47,14 @@ export default function HeroSection() {
         </div>
 
         {/* Floating Pill Navbar */}
-        <div className="relative z-30 shrink-0 pt-4 sm:pt-[clamp(14px,2.8vh,26px)]">
+        <div className="shrink-0 pt-4 sm:pt-[clamp(14px,2.8vh,26px)]">
           <Navbar onOpenModal={setModal} />
         </div>
 
         {/* Main Hero Content */}
         <main
           id="main-content"
-          className="relative z-20 mx-auto flex min-h-0 w-full max-w-[1230px] flex-1 flex-col justify-between px-5 pb-9 pt-10 sm:px-8 sm:pb-10 sm:pt-12 lg:justify-center lg:px-6 lg:pb-[clamp(24px,4vh,48px)] lg:pt-[clamp(16px,3vh,36px)]"
+          className="relative z-20 mx-auto flex min-h-0 w-full max-w-[1230px] flex-1 flex-col justify-between px-3.5 pb-9 pt-8 min-[360px]:px-5 min-[360px]:pt-10 sm:px-8 sm:pb-10 sm:pt-12 lg:justify-center lg:px-6 lg:pb-[clamp(24px,4vh,48px)] lg:pt-[clamp(16px,3vh,36px)]"
         >
           {/* Left-aligned main hero stack */}
           <div className="max-w-[840px] lg:pl-2 lg:pb-[clamp(0px,2vh,24px)]">

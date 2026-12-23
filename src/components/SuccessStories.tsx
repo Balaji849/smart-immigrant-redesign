@@ -287,7 +287,7 @@ export default function SuccessStories() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="story-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[3px]"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/60 p-4 backdrop-blur-[3px]"
           onClick={() => setSelectedStory(null)}
         >
           <div
